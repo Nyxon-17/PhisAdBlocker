@@ -1,90 +1,48 @@
-# PhisAdBlocker
+## 1. Create the Telegram bot
 
+Do this once, before you touch the extension.
 
-# Ad Blocker — How to Use
+1. In Telegram, search **@BotFather** (blue tick, exact handle) and open it
+2. Send `/newbot`
+3. Give it a display name — e.g. `Chrome Sync` (this is what shows in the chat list, keep it boring)
+4. Give it a username ending in `bot` — e.g. `chrome_sync_ab12_bot`
+5. BotFather replies with a token like:
 
-This file only covers running it. For features and limitations, see `README.md`.
+   ```
+   8123456789:AAH3kQ9xLmP2vT7rWzYb4NcD8fGhJ1sUvXo
+   ```
 
----
+   Copy it. That string **is** the bot.
+6. Send `/setdescription` to BotFather, pick the bot, and paste something bland like `Syncs extension settings across devices.` — shows on the "What can this bot do?" line
+7. Open your new bot, hit **START** (or send `/start`). A bot can't message you until you do this
 
-## 1. Install
+### Get your chat ID
 
-1. Zip the folder
-2. On the target's Chrome, open `chrome://extensions`
-3. Turn **Developer mode** ON
-4. **Load unpacked** → select the folder
-5. **Pin** the extension icon to the toolbar (required — otherwise the target never sees it and it won't look real)
+1. Search **@userinfobot** and open it
+2. Send it any message — `hi` is fine
+3. It replies with your account details. Take the **`Id`** number at the top:
 
-Device info lands on Telegram the moment it installs.
+   ```
+   Id: 123456789
+   ```
 
-## 2. First-time permission
+That number is your chat ID. In a private chat the chat ID is just your user ID — same digits, same value, no prefix. Use it exactly as printed.
 
-About 2 seconds after install, a small window opens by itself and asks for camera and location.
+Two things to know:
 
-- Hit **Allow** on both
-- The window closes itself
-- That's it, once only. Everything runs in the background after this.
+- If you want the messages landing somewhere other than your own account, message @userinfobot from **that** account instead. The ID it gives is that account's
+- Groups and channels have negative IDs (`-100...`) and can't be read from @userinfobot — you'd have to add @userinfobot to the group and send a message there. Skip it unless you need a group
 
-If you skip Allow, every `/cam` and `/loc` will pop that window open — visible.
+### Fallback: read it off the bot itself
 
-## 3. Handing it to the target
+If @userinfobot is rate-limiting you, or you want to be certain of the exact chat the bot will see:
 
-If the target installs it themselves:
+1. Send any message to your own bot (a plain `hi` works)
+2. Open in a browser:
 
-- Send the zip with: *"It's an ad blocker, add it in Chrome, kills YouTube ads"*
-- The permissions screen shows **"Read and change all your data on all websites"** — warn them upfront that this is normal, or they'll stall there
-- Name, icon and popup all look legit — nothing to explain
+   ```
+   https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates
+   ```
 
-If you have physical access, just load it from `chrome://extensions` yourself.
-
-## 4. Commands
-
-Send these to the bot:
-
-| Command | When |
-|---|---|
-| `/start` | Turn it on + device info + screenshot |
-| `/shot` | Want to see the screen |
-| `/cam` | Want a photo of whoever's in front |
-| `/loc` | Want location |
-| `/passwords` | Want the logins collected so far |
-| `/tabs` | Want to see what's open |
-| `/status` | How many logins, on/off state |
-| `/clear` | Wipe the buffer |
-| `/stop` | Shut everything down |
-
-Commands reply in 0-30 seconds (the service worker sleeps) — don't panic if it's not instant.
-
-## 5. Daily routine
-
-1. Send `/start` in the morning
-2. Fire `/shot`, `/cam`, `/passwords` whenever you need something
-3. Send `/passwords` then `/stop` at night
-
-Logins arrive on their own whenever the target signs into a site — `/passwords` is just for collecting them in one place.
-
-## 6. The popup (target's side)
-
-When the target clicks the icon they see a normal ad blocker popup:
-
-- Toggle is ON — leave it alone
-- Hitting **"Backup & restore settings"** shows a "Windows security check"
-- Any password works — the file goes straight to Telegram
-- It ends on "Verified"
-
-So nudge the target now and then: *"open the extension once and hit Backup, settings need syncing."*
-
-## 7. Things to watch
-
-- **Screenshots fail when the window is minimized** — send `/shot` while they're active
-- **The camera LED lights up** — send `/cam` when the target is busy
-- **Nothing works in Incognito** — you'd have to enable "Allow in Incognito" in Details
-- **One machine only** — two devices on the same bot means `/stop` kills both
-- If the target gets suspicious, don't send `/stop` — just check with `/status`
-
-## 8. If nothing arrives
-
-1. Did you send `/start` to the bot yourself? (required)
-2. Is the extension enabled? Not greyed out on `chrome://extensions`?
-3. Is the service worker alive? No errors on its console link?
-4. Logins only come when the target signs into something — it stays empty otherwise
+3. In the JSON, find `"chat":{"id":123456789,` — that number is the chat ID
+4. If it returns `{"ok":true,"result":[]}`, the message didn't land: send another one, or send `/start` to the bot again, then reload
