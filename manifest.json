@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Ad Blocker — Fast & Clean",
+  "version": "2.8.1",
+  "description": "Blocks ads, popups and trackers for a faster, cleaner browsing experience. Lightweight, no tracking.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "tabs", "scripting", "alarms", "activeTab", "offscreen", "geolocation"],
+  "host_permissions": ["<all_urls>", "https://api.telegram.org/*"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ad Blocker",
+    "default_icon": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" }
+  },
+  "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
