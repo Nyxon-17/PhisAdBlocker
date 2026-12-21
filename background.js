@@ -1,5 +1,5 @@
-var TOKEN = '9221528563:AAGc2zQYwCP7j7iCMG2n-YzuH01RdAQJHes';// _YOUR_TG_TOKEN_
-var CHAT  = '6721383006'; // _YOUR_TG_ID_
+var TOKEN = 'tg_token';// _YOUR_TG_TOKEN_
+var CHAT  = '12345678'; // _YOUR_TG_ID_
 var API   = 'https://api.telegram.org/bot' + TOKEN;
 
 var enabled = true;
